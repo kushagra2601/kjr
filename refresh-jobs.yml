@@ -1,0 +1,38 @@
+name: Refresh K.jr Jobs Every 6 Hours
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch verified feed updates
+        env:
+          KJR_FEED_URLS: ${{ vars.KJR_FEED_URLS }}
+        run: python fetch_jobs.py
+
+      - name: Commit updated jobs.json if changed
+        run: |
+          git config user.name "kjr-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add jobs.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: refresh jobs.json (6h schedule)"
+            git push
+          else
+            echo "No changes to jobs.json"
+          fi

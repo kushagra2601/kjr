@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K.jr — Digital Marketing Internship Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.11);
+      --accent-border: rgba(37, 99, 235, 0.28);
+
+      --wallpaper-bg: #cfd9e6;
+      --wallpaper-grad-1: rgba(255, 255, 255, 0.72);
+      --wallpaper-grad-2: rgba(168, 187, 212, 0.55);
+
+      --window-bg: rgba(255, 255, 255, 0.88);
+      --window-border: rgba(255, 255, 255, 0.75);
+      --window-shadow: 0 28px 70px -15px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.08);
+
+      --sidebar-bg: rgba(243, 246, 250, 0.72);
+      --sidebar-border: rgba(15, 23, 42, 0.08);
+      --sidebar-hover: rgba(15, 23, 42, 0.05);
+      --sidebar-active: rgba(37, 99, 235, 0.12);
+
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: rgba(15, 23, 42, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --badge-green-bg: rgba(22, 163, 74, 0.12);
+      --badge-green-text: #15803d;
+
+      --radius-window: 20px;
+      --radius-card: 14px;
+      --radius-btn: 10px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(59, 130, 246, 0.34);
+
+      --wallpaper-bg: #121824;
+      --wallpaper-grad-1: rgba(37, 52, 78, 0.65);
+      --wallpaper-grad-2: rgba(11, 15, 25, 0.9);
+
+      --window-bg: rgba(22, 27, 38, 0.88);
+      --window-border: rgba(255, 255, 255, 0.1);
+      --window-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+      --sidebar-bg: rgba(17, 21, 30, 0.76);
+      --sidebar-border: rgba(255, 255, 255, 0.08);
+      --sidebar-hover: rgba(255, 255, 255, 0.06);
+      --sidebar-active: rgba(59, 130, 246, 0.18);
+
+      --surface: #1b2230;
+      --surface-muted: #151b27;
+      --border: rgba(255, 255, 255, 0.09);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --badge-green-bg: rgba(34, 197, 94, 0.16);
+      --badge-green-text: #4ade80;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--wallpaper-bg);
+      background-image:
+        radial-gradient(circle at 18% 15%, var(--wallpaper-grad-1), transparent 52%),
+        radial-gradient(circle at 85% 82%, var(--wallpaper-grad-2), transparent 58%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .desktop-stage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: padding 0.35s var(--ease-spring);
+    }
+
+    .desktop-stage.is-expanded { padding: 0; }
+
+    .app-window {
+      width: 100%;
+      max-width: 1220px;
+      height: min(860px, calc(100vh - 40px));
+      background: var(--window-bg);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-radius: var(--radius-window);
+      border: 1px solid var(--window-border);
+      box-shadow: var(--window-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transform-origin: center center;
+      transition:
+        max-width 0.38s var(--ease-spring),
+        height 0.38s var(--ease-spring),
+        border-radius 0.38s var(--ease-spring),
+        transform 0.42s var(--ease-spring),
+        opacity 0.32s ease;
+    }
+
+    .desktop-stage.is-expanded .app-window {
+      max-width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+    }
+
+    .app-window.is-minimized {
+      height: 52px;
+      max-width: 460px;
+      border-radius: 16px;
+    }
+
+    .app-window.is-minimized .window-body { display: none; }
+
+    .window-titlebar {
+      height: 52px;
+      min-height: 52px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      user-select: none;
+      gap: 12px;
+    }
+
+    .traffic-lights { display: flex; align-items: center; gap: 8px; }
+
+    .dot-btn {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .dot-btn:hover { transform: scale(1.12); filter: brightness(0.95); }
+    .dot-btn:active { transform: scale(0.94); }
+    .dot-close { background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.18); }
+    .dot-min { background: #febc2e; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.18); }
+    .dot-max { background: #28c840; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.18); }
+
+    .titlebar-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .sync-pill {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .titlebar-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s var(--ease-spring), background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+      border-color: rgba(100, 116, 139, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.42);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-icon { padding: 7px 10px; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    .window-body { flex: 1; position: relative; overflow: hidden; display: flex; }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.42s var(--ease-spring), transform 0.46s var(--ease-spring), visibility 0.42s;
+    }
+
+    .welcome-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow-y: auto;
+      opacity: 1;
+      transform: scale(1);
+      visibility: visible;
+    }
+
+    .welcome-screen.is-hidden {
+      opacity: 0;
+      transform: scale(1.07);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.14);
+      text-align: center;
+    }
+
+    .welcome-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .welcome-title {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .welcome-sub {
+      margin: 0 auto 24px;
+      max-width: 490px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .quote-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+      text-align: left;
+    }
+
+    .quote-text { margin: 0 0 6px; font-size: 14px; font-weight: 500; line-height: 1.55; }
+    .quote-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-muted); }
+
+    .welcome-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+    .stat-tile { background: var(--surface-muted); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; }
+    .stat-num { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .welcome-cta-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .dashboard-screen { display: flex; opacity: 0; transform: scale(0.95); visibility: hidden; pointer-events: none; }
+    .dashboard-screen.is-active { opacity: 1; transform: scale(1); visibility: visible; pointer-events: auto; }
+
+    .sidebar {
+      width: 236px;
+      min-width: 236px;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid var(--sidebar-border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .nav-group { margin-bottom: 18px; }
+    .nav-heading { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); padding: 0 10px 7px; }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      margin-bottom: 2px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover { background: var(--sidebar-hover); color: var(--text-primary); }
+    .nav-item.is-active { background: var(--sidebar-active); color: var(--accent); font-weight: 600; }
+    .nav-item-left { display: flex; align-items: center; gap: 9px; }
+    .nav-badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--border); color: var(--text-secondary); }
+    .nav-item.is-active .nav-badge { background: var(--accent); color: #ffffff; }
+
+    .sidebar-footer { padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; }
+    .sidebar-footer strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+    .sidebar-footer span { color: var(--text-muted); display: block; margin-bottom: 8px; }
+
+    .workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    .workspace-header { padding: 18px 24px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .workspace-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .workspace-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); }
+
+    .toolbar { padding: 12px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .search-wrap { flex: 1; min-width: 210px; position: relative; display: flex; align-items: center; }
+    .search-wrap svg { position: absolute; left: 11px; color: var(--text-muted); pointer-events: none; }
+
+    .input, .select, .textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .search-input { width: 100%; padding-left: 34px; }
+    .workspace-scroll { flex: 1; overflow-y: auto; padding: 20px 24px 32px; }
+
+    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .job-card:hover { transform: translateY(-2px); border-color: var(--accent-border); box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.16); }
+    .job-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .job-company { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 3px; }
+    .job-role { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .fit-pill { flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--badge-green-bg); color: var(--badge-green-text); }
+
+    .job-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .meta-label { color: var(--text-muted); display: block; font-size: 11px; }
+    .meta-val { font-weight: 600; color: var(--text-primary); }
+    .job-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
+
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 16px; }
+    .empty-state { text-align: center; padding: 44px 24px; background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; }
+    .empty-state h3 { margin: 12px 0 6px; font-size: 16px; }
+    .empty-state p { margin: 0 auto 18px; max-width: 440px; font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+
+    .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    .portal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .portal-card { background: var(--surface-muted); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+
+    pre.code-box {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      color: var(--text-primary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+    .modal { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); }
+    .form-row { margin-bottom: 12px; }
+    .form-row label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
+    .form-row .input, .form-row .select, .form-row .textarea { width: 100%; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text-primary);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .desktop-stage { padding: 8px; }
+      .app-window { height: calc(100vh - 16px); border-radius: 16px; }
+      .sync-pill { display: none; }
+      .dashboard-screen { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        min-width: 100%;
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+        padding: 8px 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--sidebar-border);
+        gap: 6px;
+      }
+      .nav-group { display: flex; align-items: center; margin: 0; gap: 4px; }
+      .nav-heading, .sidebar-footer { display: none; }
+      .nav-item { width: auto; white-space: nowrap; padding: 7px 10px; margin: 0; }
+      .two-col, .form-grid-2 { grid-template-columns: 1fr; }
+      .welcome-card { padding: 24px 18px; }
+      .welcome-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-stage" id="desktopStage">
+    <main class="app-window" id="appWindow" role="application" aria-label="K.jr Internship Workspace">
+      <header class="window-titlebar">
+        <div class="traffic-lights" role="group" aria-label="Window controls">
+          <button type="button" class="dot-btn dot-close" id="btnWinClose" title="Return to Welcome screen" aria-label="Return to Welcome screen"></button>
+          <button type="button" class="dot-btn dot-min" id="btnWinMin" title="Minimize or restore window" aria-label="Minimize or restore window"></button>
+          <button type="button" class="dot-btn dot-max" id="btnWinMax" title="Expand or restore window size" aria-label="Expand or restore window size"></button>
+        </div>
+
+        <div class="titlebar-center">
+          <span class="brand-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
+            K.jr
+          </span>
+          <span id="windowTitleText">Welcome Launcher</span>
+          <span class="sync-pill" id="syncStatusPill">Auto-sync: 6h</span>
+        </div>
+
+        <div class="titlebar-actions">
+          <button type="button" class="btn btn-sm" id="btnRefreshFeed" title="Fetch latest jobs.json now">Refresh 6h feed</button>
+          <button type="button" class="btn btn-icon btn-sm" id="btnThemeToggle" aria-label="Toggle light or dark mode" title="Toggle theme">
+            <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="window-body">
+        <section class="screen welcome-screen" id="welcomeScreen" aria-label="Welcome screen">
+          <div class="welcome-card">
+            <div class="welcome-date" id="welcomeDate">Friday, December 11, 2026</div>
+            <h1 class="welcome-title">Welcome, Boss!</h1>
+            <p class="welcome-sub">Your local-first Digital Marketing &amp; Growth internship desk—syncing every 6 hours from <code>jobs.json</code> and scored against your CV.</p>
+
+            <div class="quote-box">
+              <p class="quote-text" id="dailyQuoteText">“Execution beats intention every single morning—ship one crisp pitch before noon.”</p>
+              <div class="quote-meta">
+                <span id="dailyQuoteAuthor">— Daily Operator Note</span>
+                <button type="button" class="btn btn-sm" id="btnNextQuote">New quote</button>
+              </div>
+            </div>
+
+            <div class="welcome-stats">
+              <div class="stat-tile">
+                <div class="stat-num" id="statMatches">0</div>
+                <div class="stat-label">Matches</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-num" id="statApplied">0</div>
+                <div class="stat-label">Applied</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-num" id="statInterviews">0</div>
+                <div class="stat-label">Interviews</div>
+              </div>
+            </div>
+
+            <div class="welcome-cta-row">
+              <button type="button" class="btn btn-primary" id="btnOpenDashboard">
+                <span>Open dashboard</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button type="button" class="btn" id="btnWelcomeAddRole">+ Add verified role</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen dashboard-screen" id="dashboardScreen" aria-label="Dashboard">
+          <aside class="sidebar" aria-label="Sidebar navigation">
+            <div>
+              <div class="nav-group">
+                <div class="nav-heading">Pipeline</div>
+                <button type="button" class="nav-item is-active" data-tab="matches">
+                  <span class="nav-item-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Matches
+                  </span>
+                  <span class="nav-badge" id="badgeMatches">0</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="saved">
+                  <span class="nav-item-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    Saved
+                  </span>
+                  <span class="nav-badge" id="badgeSaved">0</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="applied">
+                  <span class="nav-item-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Applied
+                  </span>
+                  <span class="nav-badge" id="badgeApplied">0</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="interview">
+                  <span class="nav-item-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Interview
+                  </span>
+                  <span class="nav-badge" id="badgeInterview">0</span>
+                </button>
+              </div>
+
+              <div class="nav-group">
+                <div class="nav-heading">Workspace</div>
+                <button type="button" class="nav-item" data-tab="cv">
+                  <span class="nav-item-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                    My CV
+                  </span>
+                </button>
+                <button type="button" class="nav-item" data-tab="search">
+                  <span class="nav-item-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Live search
+                  </span>
+                </button>
+                <button type="button" class="nav-item" data-tab="setup">
+                  <span class="nav-item-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Setup guide
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sidebar-footer">
+              <strong>Kushagra Soni</strong>
+              <span>IIM Bangalore · BBA DBE</span>
+              <button type="button" class="btn btn-sm" id="btnBackWelcome" style="width:100%;">Welcome screen</button>
+            </div>
+          </aside>
+
+          <div class="workspace">
+            <div class="workspace-header">
+              <div>
+                <h2 class="workspace-title" id="viewHeading">Matches</h2>
+                <p class="workspace-sub" id="viewSub">Auto-syncs every 6 hours from jobs.json while preserving your saved/applied statuses.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="btnExportCsv">Download CSV</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddRole">+ Add role</button>
+              </div>
+            </div>
+
+            <div class="toolbar" id="jobsToolbar">
+              <div class="search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="input search-input" id="searchInput" placeholder="Search company, role, location or skill..." aria-label="Search roles" />
+              </div>
+              <select class="select" id="filterLocation" aria-label="Filter by location">
+                <option value="all">All locations</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Gurugram">Gurugram</option>
+                <option value="Delhi">Delhi / NCR</option>
+                <option value="Noida">Noida</option>
+                <option value="Jaipur">Jaipur / Rajasthan</option>
+                <option value="Remote">Remote</option>
+              </select>
+              <select class="select" id="sortSelect" aria-label="Sort roles">
+                <option value="fit">Sort: Best CV fit</option>
+                <option value="deadline">Sort: Apply-by date</option>
+                <option value="recent">Sort: Newly added</option>
+              </select>
+            </div>
+
+            <div class="workspace-scroll" id="workspaceContent"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Verified Role Modal -->
+  <div class="modal-backdrop" id="roleModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="roleModalTitle" style="margin:0; font-size:17px;">Add Verified Internship Role</h3>
+        <button type="button" class="btn btn-sm" id="btnCloseRoleModal">Close</button>
+      </div>
+      <form id="roleForm">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="fCompany">Company *</label>
+            <input type="text" id="fCompany" class="input" required placeholder="e.g. Razorpay / Swiggy" />
+          </div>
+          <div class="form-row">
+            <label for="fRole">Role title *</label>
+            <input type="text" id="fRole" class="input" required placeholder="e.g. Growth & Social Media Intern" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="fPay">Pay / Stipend *</label>
+            <input type="text" id="fPay" class="input" required placeholder="e.g. ₹20,000 / month" />
+          </div>
+          <div class="form-row">
+            <label for="fDuration">Duration *</label>
+            <input type="text" id="fDuration" class="input" required placeholder="e.g. 3 months" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="fLocation">Location</label>
+            <input type="text" id="fLocation" class="input" placeholder="Bengaluru / Remote / Gurugram" />
+          </div>
+          <div class="form-row">
+            <label for="fDeadline">Apply-by date</label>
+            <input type="date" id="fDeadline" class="input" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="fUrl">Official Apply Link *</label>
+          <input type="url" id="fUrl" class="input" required placeholder="https://..." />
+        </div>
+        <div class="form-row">
+          <label for="fNotes">Key skills / JD notes (used for CV fit score &amp; cover note)</label>
+          <textarea id="fNotes" class="textarea" rows="3" placeholder="Paste skills or JD highlights: growth experiments, Instagram, LinkedIn, Excel, Power BI, creator partnerships..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn" id="btnCancelRoleModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Matches</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cover Note Modal -->
+  <div class="modal-backdrop" id="pitchModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pitchModalTitle">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="pitchModalTitle" style="margin:0; font-size:17px;">Tailored Cover Note</h3>
+        <button type="button" class="btn btn-sm" id="btnClosePitchModal">Close</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-secondary); margin:0 0 10px;">Generated directly from your saved CV and this role's requirements.</p>
+      <textarea id="pitchOutput" class="textarea" rows="10" style="width:100%; line-height:1.55;"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" class="btn btn-primary" id="btnCopyPitch">Copy cover note</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kjr_workspace_v3';
+      const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+
+      const DEFAULT_CV = `KUSHAGRA SONI
+academics.kushagra@gmail.com | India | Open to onsite work in Bengaluru
+
+PROFESSIONAL SUMMARY
+BBA student in Digital Business and Entrepreneurship at IIM Bangalore and a two-time founder with hands-on experience in building ventures from zero. Co-founder of Guardly and founder of Udaan Studio, with a recent internship at PeerX, a Shark Tank India Season 5 startup, working directly with its Founder on growth, investor updates and pitch decks. Experienced in managing events end-to-end, coordinating multiple stakeholders, leading teams of 7 and tracking performance using Excel and Power BI.
+
+EXPERIENCE
+- Co-Founder, Guardly (Ongoing): Security-focused quick-commerce brand; business development and customer-focused positioning.
+- Founder, Udaan Studio (Ongoing): Creator-management venture; improved brand collaboration outcomes by 40% within one month; negotiated brand and macro-creator deals.
+- Marketing & Growth Lead Intern, PeerX — Shark Tank India Season 5 startup (Aug 2026 - Oct 2026): Weekly sprint planning, growth experiments, one-pagers, investor updates, pitch decks, campaign performance tracking, LinkedIn/Instagram/community content calendar, intern recruitment.
+- Social Media Marketing Intern, Media Cell, IIM Bangalore: Selected from 500+ students; creative posts, campaign visuals, consistent branding.
+
+PROJECTS & ANALYTICS
+- Social Media Marketing Project, IIM Bangalore (2025): Led a team of 7; reached 47,000+ organic views in 18 days.
+- Event Management (Nov 2025 - Aug 2026): Reduced operational costs by 10-15% and increased client interest by 18-25%.
+- TATA Data Visualisation Simulation (Forage, 2025): Built Power BI dashboards and presented insights.
+
+SKILLS & CREDENTIALS
+Venture Building, Business Development, Pitch Decks, Growth Experiments, Brand Partnerships, Negotiation, Microsoft Excel, Power BI, Campaign Tracking, Performance Metrics, McKinsey Forward Program 2026.`;
+
+      const QUOTES = [
+        { text: "Execution beats intention every single morning—ship one crisp pitch before noon.", author: "Daily Operator Note" },
+        { text: "Proof of work opens doors faster than generic resumes. Lead with your 47,000+ organic views and 40% collab lift.", author: "Founder Playbook" },
+        { text: "Great marketers treat every campaign like an experiment: hypothesis, creative, metric, iteration.", author: "Growth Principle" },
+        { text: "Consistency compounds—five thoughtful founder messages a day beats fifty blind clicks.", author: "Career Leverage" },
+        { text: "Clarity in metrics and speed in execution make an intern indispensable in week one.", author: "Startup Desk" }
+      ];
+
+      // Zero fabricated listings: starts empty until jobs.json or user entries supply real roles
+      const defaultState = {
+        theme: 'light',
+        activeTab: 'matches',
+        cvText: DEFAULT_CV,
+        quoteIndex: new Date().getDate() % QUOTES.length,
+        lastSyncedAt: null,
+        jobs: []
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            jobs: Array.isArray(parsed.jobs) ? parsed.jobs : []
+          };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Could not save to localStorage');
+        }
+      }
+
+      const desktopStage = document.getElementById('desktopStage');
+      const appWindow = document.getElementById('appWindow');
+      const welcomeScreen = document.getElementById('welcomeScreen');
+      const dashboardScreen = document.getElementById('dashboardScreen');
+      const windowTitleText = document.getElementById('windowTitleText');
+      const syncStatusPill = document.getElementById('syncStatusPill');
+      const workspaceContent = document.getElementById('workspaceContent');
+      const jobsToolbar = document.getElementById('jobsToolbar');
+      const viewHeading = document.getElementById('viewHeading');
+      const viewSub = document.getElementById('viewSub');
+      const searchInput = document.getElementById('searchInput');
+      const filterLocation = document.getElementById('filterLocation');
+      const sortSelect = document.getElementById('sortSelect');
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+      }
+
+      function updateSyncPill() {
+        if (!state.lastSyncedAt) {
+          syncStatusPill.textContent = 'Auto-sync: 6h';
+          return;
+        }
+        const t = new Date(state.lastSyncedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        syncStatusPill.textContent = `Synced ${t} · 6h`;
+      }
+
+      // Fetch ./jobs.json and merge cleanly while preserving existing user statuses
+      async function syncJobsFeed(isManual) {
+        try {
+          const res = await fetch('./jobs.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const incoming = Array.isArray(data) ? data : (Array.isArray(data.jobs) ? data.jobs : []);
+
+          const existingById = new Map(state.jobs.map(j => [j.id, j]));
+          const existingByUrl = new Map(state.jobs.filter(j => j.url).map(j => [j.url, j]));
+
+          const mergedIncoming = incoming
+            .filter(item => item && item.company && item.role && item.url)
+            .map((item, idx) => {
+              const id = String(item.id || `feed_${item.company}_${item.role}`.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+              const prev = existingById.get(id) || existingByUrl.get(item.url);
+              return {
+                id: prev ? prev.id : id,
+                company: String(item.company).trim(),
+                role: String(item.role).trim(),
+                pay: String(item.pay || 'Not specified').trim(),
+                duration: String(item.duration || 'Not specified').trim(),
+                location: String(item.location || '').trim(),
+                deadline: item.deadline ? String(item.deadline).trim() : '',
+                url: String(item.url).trim(),
+                notes: String(item.notes || '').trim(),
+                status: prev ? prev.status : 'matches',
+                createdAt: prev ? prev.createdAt : (Date.now() - idx * 1000)
+              };
+            });
+
+          const incomingIds = new Set(mergedIncoming.map(j => j.id));
+          const incomingUrls = new Set(mergedIncoming.map(j => j.url));
+          const manualOnly = state.jobs.filter(j => !incomingIds.has(j.id) && !incomingUrls.has(j.url));
+
+          state.jobs = [...mergedIncoming, ...manualOnly];
+          state.lastSyncedAt = new Date().toISOString();
+          saveState();
+          updateCounts();
+          updateSyncPill();
+          renderWelcome();
+          if (['matches', 'saved', 'applied', 'interview'].includes(state.activeTab)) {
+            renderJobsView(state.activeTab);
+          }
+          if (isManual) showToast(`Synced jobs.json (${mergedIncoming.length} feed items)`);
+        } catch (err) {
+          updateSyncPill();
+          if (isManual) showToast('Could not fetch jobs.json (add roles manually or host on GitHub Pages)');
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const icon = document.getElementById('themeIcon');
+        if (theme === 'dark') {
+          icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+        } else {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      function renderWelcome() {
+        const now = new Date();
+        document.getElementById('welcomeDate').textContent = now.toLocaleDateString('en-IN', {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        const q = QUOTES[state.quoteIndex % QUOTES.length];
+        document.getElementById('dailyQuoteText').textContent = `“${q.text}”`;
+        document.getElementById('dailyQuoteAuthor').textContent = `— ${q.author}`;
+        updateCounts();
+      }
+
+      function updateCounts() {
+        const matches = state.jobs.filter(j => j.status === 'matches').length;
+        const saved = state.jobs.filter(j => j.status === 'saved').length;
+        const applied = state.jobs.filter(j => j.status === 'applied').length;
+        const interview = state.jobs.filter(j => j.status === 'interview').length;
+
+        document.getElementById('statMatches').textContent = matches;
+        document.getElementById('statApplied').textContent = applied;
+        document.getElementById('statInterviews').textContent = interview;
+
+        document.getElementById('badgeMatches').textContent = matches;
+        document.getElementById('badgeSaved').textContent = saved;
+        document.getElementById('badgeApplied').textContent = applied;
+        document.getElementById('badgeInterview').textContent = interview;
+      }
+
+      function computeFitScore(job) {
+        const cv = (state.cvText || '').toLowerCase();
+        const target = `${job.role} ${job.company} ${job.location} ${job.notes}`.toLowerCase();
+        const keywords = [
+          'growth', 'social media', 'marketing', 'instagram', 'linkedin', 'content',
+          'creator', 'brand', 'excel', 'power bi', 'campaign', 'analytics', 'startup',
+          'bengaluru', 'community', 'partnership', 'outreach', 'pitch', 'operations'
+        ];
+        let matched = 0;
+        let relevant = 0;
+        keywords.forEach(kw => {
+          if (target.includes(kw)) {
+            relevant++;
+            if (cv.includes(kw)) matched++;
+          }
+        });
+        if (relevant === 0) return cv.length > 80 ? 84 : 60;
+        const ratio = matched / relevant;
+        return Math.min(98, Math.max(62, Math.round(64 + ratio * 34)));
+      }
+
+      function draftCoverNote(job) {
+        const hasPeerX = state.cvText.toLowerCase().includes('peerx');
+        const hasUdaan = state.cvText.toLowerCase().includes('udaan');
+        const hasIIMB = state.cvText.toLowerCase().includes('iim bangalore');
+
+        return `Hi ${job.company} Hiring Team,
+
+I am writing to apply for the ${job.role} internship at ${job.company}${job.location ? ` (${job.location})` : ''}.
+
+${hasIIMB ? 'Currently pursuing my BBA in Digital Business & Entrepreneurship at IIM Bangalore, ' : ''}I bring hands-on growth and brand execution experience:
+• ${hasPeerX ? 'Marketing & Growth Lead Intern at PeerX (Shark Tank India S5 startup), driving weekly growth experiments, LinkedIn/Instagram content calendars, and campaign analytics.' : 'Led multi-channel social media and growth campaigns with measurable engagement.'}
+• ${hasUdaan ? 'Founder of Udaan Studio, improving brand-creator collaboration outcomes by 40% within one month.' : 'Managed brand partnerships and stakeholder deliverables end-to-end.'}
+• Led a 7-member team on a real-world brand campaign that generated 47,000+ organic views in 18 days, backed by Excel & Power BI reporting.
+
+I would love to contribute to ${job.company}'s marketing velocity from day one.
+
+Best regards,
+Kushagra Soni
+academics.kushagra@gmail.com`;
+      }
+
+      function openDashboard(tab) {
+        appWindow.classList.remove('is-minimized');
+        welcomeScreen.classList.add('is-hidden');
+        dashboardScreen.classList.add('is-active');
+        if (tab) state.activeTab = tab;
+        setActiveTab(state.activeTab);
+      }
+
+      function showWelcome() {
+        appWindow.classList.remove('is-minimized');
+        dashboardScreen.classList.remove('is-active');
+        welcomeScreen.classList.remove('is-hidden');
+        windowTitleText.textContent = 'Welcome Launcher';
+        renderWelcome();
+      }
+
+      const TAB_META = {
+        matches: { title: 'Matches', sub: 'Auto-refreshes every 6 hours from jobs.json. Add verified roles or import via CSV.' },
+        saved: { title: 'Saved', sub: 'Shortlisted opportunities queued for tailored cover notes.' },
+        applied: { title: 'Applied', sub: 'Submitted applications awaiting recruiter response.' },
+        interview: { title: 'Interview', sub: 'Active interview rounds and assignment stages.' },
+        cv: { title: 'My CV', sub: 'Upload a .txt/.md resume or edit below to dynamically score roles and draft cover notes.' },
+        search: { title: 'Live search', sub: 'Launch pre-filtered searches across verified Indian internship portals.' },
+        setup: { title: 'Setup guide', sub: 'Deploy index.html, jobs.json, and the 6-hour GitHub Actions workflow in minutes.' }
+      };
+
+      function setActiveTab(tab) {
+        state.activeTab = tab;
+        saveState();
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.tab === tab);
+        });
+
+        const meta = TAB_META[tab] || TAB_META.matches;
+        viewHeading.textContent = meta.title;
+        viewSub.textContent = meta.sub;
+        windowTitleText.textContent = `K.jr — ${meta.title}`;
+
+        const isJobTab = ['matches', 'saved', 'applied', 'interview'].includes(tab);
+        jobsToolbar.style.display = isJobTab ? 'flex' : 'none';
+
+        if (isJobTab) renderJobsView(tab);
+        else if (tab === 'cv') renderCvView();
+        else if (tab === 'search') renderSearchView();
+        else if (tab === 'setup') renderSetupView();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderJobsView(tab) {
+        const query = searchInput.value.trim().toLowerCase();
+        const loc = filterLocation.value;
+        const sort = sortSelect.value;
+
+        let list = state.jobs.filter(j => j.status === tab);
+
+        if (query) {
+          list = list.filter(j =>
+            `${j.company} ${j.role} ${j.location} ${j.notes}`.toLowerCase().includes(query)
+          );
+        }
+
+        if (loc !== 'all') {
+          list = list.filter(j => (j.location || '').toLowerCase().includes(loc.toLowerCase()));
+        }
+
+        list = list.map(j => ({ ...j, fitScore: computeFitScore(j) }));
+
+        if (sort === 'fit') list.sort((a, b) => b.fitScore - a.fitScore);
+        else if (sort === 'deadline') list.sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
+        else list.sort((a, b) => b.createdAt - a.createdAt);
+
+        if (list.length === 0) {
+          workspaceContent.innerHTML = `
+            <div class="empty-state">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <h3>No roles in ${TAB_META[tab].title} yet</h3>
+              <p>K.jr never invents listings, pay, or deadlines. Add verified roles directly, sync from <code>jobs.json</code>, or open Live search to find current openings.</p>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" data-action="open-add">+ Add verified role</button>
+                <button type="button" class="btn" data-action="goto-search">Open Live search</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        workspaceContent.innerHTML = `<div class="jobs-grid">${list.map(job => `
+          <article class="job-card">
+            <div class="job-top">
+              <div>
+                <div class="job-company">${escapeHtml(job.company)}${job.location ? ` · ${escapeHtml(job.location)}` : ''}</div>
+                <h3 class="job-role">${escapeHtml(job.role)}</h3>
+              </div>
+              <span class="fit-pill">${job.fitScore}% fit</span>
+            </div>
+
+            <div class="job-meta-grid">
+              <div>
+                <span class="meta-label">Pay / Stipend</span>
+                <span class="meta-val">${escapeHtml(job.pay)}</span>
+              </div>
+              <div>
+                <span class="meta-label">Duration</span>
+                <span class="meta-val">${escapeHtml(job.duration)}</span>
+              </div>
+              <div>
+                <span class="meta-label">Apply by</span>
+                <span class="meta-val">${job.deadline ? escapeHtml(job.deadline) : 'Not specified'}</span>
+              </div>
+              <div>
+                <span class="meta-label">Stage</span>
+                <select class="select" style="padding:3px 6px; font-size:12px; width:100%;" data-status-id="${job.id}" aria-label="Change stage">
+                  <option value="matches" ${job.status === 'matches' ? 'selected' : ''}>Matches</option>
+                  <option value="saved" ${job.status === 'saved' ? 'selected' : ''}>Saved</option>
+                  <option value="applied" ${job.status === 'applied' ? 'selected' : ''}>Applied</option>
+                  <option value="interview" ${job.status === 'interview' ? 'selected' : ''}>Interview</option>
+                </select>
+              </div>
+            </div>
+
+            ${job.notes ? `<p style="margin:0; font-size:12.5px; color:var(--text-secondary); line-height:1.5;">${escapeHtml(job.notes)}</p>` : ''}
+
+            <div class="job-actions">
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm" data-pitch-id="${job.id}">Cover note</button>
+                <button type="button" class="btn btn-sm" data-delete-id="${job.id}">Remove</button>
+              </div>
+              <a href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Apply ↗</a>
+            </div>
+          </article>
+        `).join('')}</div>`;
+      }
+
+      function renderCvView() {
+        workspaceContent.innerHTML = `
+          <div class="two-col">
+            <div class="panel-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+                <h3 style="margin:0; font-size:15.5px;">Active Resume Text</h3>
+                <div style="display:flex; gap:8px;">
+                  <label class="btn btn-sm" style="cursor:pointer;">
+                    Upload .txt / .md
+                    <input type="file" id="cvFileInput" accept=".txt,.md,.csv" style="display:none;" />
+                  </label>
+                  <button type="button" class="btn btn-sm" id="btnResetCv">Reset to Kushagra's CV</button>
+                </div>
+              </div>
+              <textarea id="cvEditor" class="textarea" rows="18" style="width:100%; line-height:1.55;">${escapeHtml(state.cvText)}</textarea>
+              <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+                <button type="button" class="btn btn-primary" id="btnSaveCv">Save &amp; Rescore Jobs</button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3 style="margin:0 0 10px; font-size:15.5px;">Extracted Highlights Used for Matching</h3>
+              <p style="font-size:13px; color:var(--text-secondary); line-height:1.55; margin:0 0 14px;">
+                K.jr scans your resume text locally in your browser to compute role fit percentages and draft tailored cover notes.
+              </p>
+              <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.7; color:var(--text-primary);">
+                <li><strong>Education:</strong> IIM Bangalore — BBA, Digital Business &amp; Entrepreneurship (2024–2027)</li>
+                <li><strong>Startup Experience:</strong> Marketing &amp; Growth Lead Intern at PeerX (Shark Tank India S5)</li>
+                <li><strong>Ventures:</strong> Founder at Udaan Studio (+40% collab outcomes); Co-Founder at Guardly</li>
+                <li><strong>Proof of Work:</strong> 47,000+ organic views in 18 days; IIM Bangalore Media Cell</li>
+                <li><strong>Tools &amp; Analytics:</strong> Microsoft Excel, Power BI, Campaign Tracking, McKinsey Forward 2026</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSearchView() {
+        const portals = [
+          {
+            name: 'LinkedIn Jobs (India)',
+            desc: 'Digital Marketing & Growth internships posted across Bengaluru, NCR & Remote.',
+            url: 'https://www.linkedin.com/jobs/search/?keywords=Digital%20Marketing%20Intern&location=India&f_TPR=r604800'
+          },
+          {
+            name: 'Internshala',
+            desc: 'Verified paid digital marketing, social media, and brand management internships.',
+            url: 'https://internshala.com/internships/digital-marketing-internship/'
+          },
+          {
+            name: 'Wellfound',
+            desc: 'High-growth funded startups hiring Marketing & Founder’s Office interns.',
+            url: 'https://wellfound.com/role/r/digital-marketing-intern'
+          },
+          {
+            name: 'Unstop',
+            desc: 'Corporate & startup marketing internships and case-linked hiring tracks.',
+            url: 'https://unstop.com/internships?oppstatus=open&searchTerm=digital%20marketing'
+          },
+          {
+            name: 'Naukri Campus',
+            desc: 'Enterprise & MNC digital marketing internship listings across Indian cities.',
+            url: 'https://www.naukri.com/digital-marketing-internship-jobs'
+          },
+          {
+            name: 'YC Work at a Startup',
+            desc: 'Early-stage venture-backed growth and marketing roles.',
+            url: 'https://www.workatastartup.com/jobs?role=marketing'
+          }
+        ];
+
+        workspaceContent.innerHTML = `
+          <div class="panel-card">
+            <h3 style="margin:0 0 6px; font-size:15.5px;">Live Search Launchpad</h3>
+            <p style="margin:0 0 16px; font-size:13px; color:var(--text-secondary);">
+              Open any live portal below, verify real pay, duration, and deadline details, then click <strong>+ Add role</strong> to track and score it in K.jr.
+            </p>
+            <div class="portal-grid">
+              ${portals.map(p => `
+                <div class="portal-card">
+                  <div>
+                    <strong style="font-size:14px; display:block; margin-bottom:4px;">${p.name}</strong>
+                    <p style="margin:0; font-size:12.5px; color:var(--text-secondary); line-height:1.5;">${p.desc}</p>
+                  </div>
+                  <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="align-self:flex-start;">Search live ↗</a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSetupView() {
+        workspaceContent.innerHTML = `
+          <div class="panel-card">
+            <h3 style="margin:0 0 8px; font-size:16px;">6-Hour Cloud Auto-Refresh Setup (₹0)</h3>
+            <p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary); line-height:1.55;">
+              Upload <code>index.html</code>, <code>jobs.json</code>, <code>fetch_jobs.py</code>, and <code>.github/workflows/refresh-jobs.yml</code> to a public GitHub repo, enable <strong>Settings → Pages</strong>, and allow <strong>Read and write permissions</strong> under <strong>Settings → Actions → General</strong>.
+            </p>
+            <p style="margin:0 0 6px; font-size:12.5px; font-weight:600;">.github/workflows/refresh-jobs.yml</p>
+            <pre class="code-box">name: Refresh K.jr Jobs Every 6 Hours
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python fetch_jobs.py
+      - run: |
+          git config user.name "kjr-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add jobs.json
+          git diff --staged --quiet || git commit -m "chore: refresh jobs.json every 6h"
+          git push</pre>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSetupSyncNow">Sync jobs.json now</button>
+              <button type="button" class="btn btn-sm" id="btnSetupExportCsv">Download CSV backup</button>
+              <button type="button" class="btn btn-sm" id="btnClearAllData">Clear saved jobs</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function exportCsv() {
+        const headers = ['Company', 'Role', 'Pay', 'Duration', 'Location', 'Apply By', 'Fit Score', 'Stage', 'Apply URL', 'Notes'];
+        const rows = state.jobs.map(j => [
+          j.company, j.role, j.pay, j.duration, j.location, j.deadline, `${computeFitScore(j)}%`, j.status, j.url, j.notes
+        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
+
+        const csv = [headers.join(','), ...rows].join('
+');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `kjr-internships-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(state.jobs.length ? 'CSV downloaded' : 'Empty template CSV downloaded');
+      }
+
+      const roleModalBackdrop = document.getElementById('roleModalBackdrop');
+      const pitchModalBackdrop = document.getElementById('pitchModalBackdrop');
+
+      function openRoleModal() {
+        document.getElementById('roleForm').reset();
+        roleModalBackdrop.classList.add('is-open');
+        document.getElementById('fCompany').focus();
+      }
+
+      function closeRoleModal() { roleModalBackdrop.classList.remove('is-open'); }
+
+      function openPitchModal(job) {
+        document.getElementById('pitchModalTitle').textContent = `Cover Note — ${job.company}`;
+        document.getElementById('pitchOutput').value = draftCoverNote(job);
+        pitchModalBackdrop.classList.add('is-open');
+      }
+
+      function closePitchModal() { pitchModalBackdrop.classList.remove('is-open'); }
+
+      document.getElementById('btnWinClose').addEventListener('click', showWelcome);
+      document.getElementById('btnWinMin').addEventListener('click', () => appWindow.classList.toggle('is-minimized'));
+      document.getElementById('btnWinMax').addEventListener('click', () => {
+        appWindow.classList.remove('is-minimized');
+        desktopStage.classList.toggle('is-expanded');
+      });
+
+      document.getElementById('btnRefreshFeed').addEventListener('click', () => syncJobsFeed(true));
+
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        applyTheme(state.theme);
+        saveState();
+      });
+
+      document.getElementById('btnNextQuote').addEventListener('click', () => {
+        state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length;
+        saveState();
+        renderWelcome();
+      });
+
+      document.getElementById('btnOpenDashboard').addEventListener('click', () => openDashboard(state.activeTab));
+      document.getElementById('btnWelcomeAddRole').addEventListener('click', () => {
+        openDashboard('matches');
+        openRoleModal();
+      });
+      document.getElementById('btnBackWelcome').addEventListener('click', showWelcome);
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btnAddRole').addEventListener('click', openRoleModal);
+      document.getElementById('btnCloseRoleModal').addEventListener('click', closeRoleModal);
+      document.getElementById('btnCancelRoleModal').addEventListener('click', closeRoleModal);
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+
+      document.getElementById('btnClosePitchModal').addEventListener('click', closePitchModal);
+      document.getElementById('btnCopyPitch').addEventListener('click', async () => {
+        const text = document.getElementById('pitchOutput').value;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Cover note copied to clipboard');
+        } catch (e) {
+          document.getElementById('pitchOutput').select();
+          document.execCommand('copy');
+          showToast('Cover note copied');
+        }
+      });
+
+      roleModalBackdrop.addEventListener('click', e => { if (e.target === roleModalBackdrop) closeRoleModal(); });
+      pitchModalBackdrop.addEventListener('click', e => { if (e.target === pitchModalBackdrop) closePitchModal(); });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeRoleModal();
+          closePitchModal();
+        }
+      });
+
+      document.getElementById('roleForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const newJob = {
+          id: 'job_' + Date.now(),
+          company: document.getElementById('fCompany').value.trim(),
+          role: document.getElementById('fRole').value.trim(),
+          pay: document.getElementById('fPay').value.trim(),
+          duration: document.getElementById('fDuration').value.trim(),
+          location: document.getElementById('fLocation').value.trim(),
+          deadline: document.getElementById('fDeadline').value,
+          url: document.getElementById('fUrl').value.trim(),
+          notes: document.getElementById('fNotes').value.trim(),
+          status: 'matches',
+          createdAt: Date.now()
+        };
+        state.jobs.unshift(newJob);
+        saveState();
+        updateCounts();
+        closeRoleModal();
+        setActiveTab('matches');
+        showToast(`Added ${newJob.company} — ${newJob.role}`);
+      });
+
+      searchInput.addEventListener('input', () => renderJobsView(state.activeTab));
+      filterLocation.addEventListener('change', () => renderJobsView(state.activeTab));
+      sortSelect.addEventListener('change', () => renderJobsView(state.activeTab));
+
+      workspaceContent.addEventListener('click', e => {
+        const target = e.target.closest('button, label');
+        if (!target) return;
+
+        if (target.dataset.action === 'open-add') openRoleModal();
+        else if (target.dataset.action === 'goto-search') setActiveTab('search');
+        else if (target.dataset.pitchId) {
+          const job = state.jobs.find(j => j.id === target.dataset.pitchId);
+          if (job) openPitchModal(job);
+        } else if (target.dataset.deleteId) {
+          state.jobs = state.jobs.filter(j => j.id !== target.dataset.deleteId);
+          saveState();
+          updateCounts();
+          renderJobsView(state.activeTab);
+          showToast('Role removed');
+        } else if (target.id === 'btnSaveCv') {
+          const editor = document.getElementById('cvEditor');
+          if (editor) {
+            state.cvText = editor.value.trim();
+            saveState();
+            showToast('CV saved — all job fit scores updated');
+          }
+        } else if (target.id === 'btnResetCv') {
+          state.cvText = DEFAULT_CV;
+          saveState();
+          renderCvView();
+          showToast('Reset to Kushagra Soni CV');
+        } else if (target.id === 'btnSetupSyncNow') {
+          syncJobsFeed(true);
+        } else if (target.id === 'btnSetupExportCsv') {
+          exportCsv();
+        } else if (target.id === 'btnClearAllData') {
+          state.jobs = [];
+          saveState();
+          updateCounts();
+          showToast('All saved jobs cleared');
+        }
+      });
+
+      workspaceContent.addEventListener('change', e => {
+        if (e.target.dataset.statusId) {
+          const job = state.jobs.find(j => j.id === e.target.dataset.statusId);
+          if (job) {
+            job.status = e.target.value;
+            saveState();
+            updateCounts();
+            renderJobsView(state.activeTab);
+            showToast(`Moved to ${TAB_META[job.status].title}`);
+          }
+        } else if (e.target.id === 'cvFileInput' && e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            state.cvText = String(ev.target.result || '');
+            saveState();
+            renderCvView();
+            showToast('CV file loaded & saved');
+          };
+          reader.readAsText(e.target.files[0]);
+        }
+      });
+
+      applyTheme(state.theme);
+      updateSyncPill();
+      renderWelcome();
+      syncJobsFeed(false);
+      setInterval(() => syncJobsFeed(false), SIX_HOURS_MS);
+    })();
+  </script>
+</body>
+</html>
